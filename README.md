@@ -1,10 +1,8 @@
 # Multimodal breast cancer research
 
-This team study compares ultrasound image classification, clinical features and multimodal fusion. My work focused on exploratory analysis and image classification. The team investigated sensitivity to the Cohort variable. This is a research exercise with no clinical deployment.
+I explored the patient data and trained an image classifier on breast ultrasound scans. The [results table](notebooks/06_questions.ipynb) gives the final image model an overall accuracy of 85.57%. It picked up 71% of malignant cases. Our team also compared models using clinical features alone and in combination with the scans.
 
 ## Notebook guide
-
-Open these files in Jupyter. Saved cell outputs and execution metadata have been cleared. Review data paths, model downloads and API calls before running.
 
 - [00_dataset_inventory_and_alignment](notebooks/00_dataset_inventory_and_alignment.ipynb)
 - [01_tabular_data_eda](notebooks/01_tabular_data_eda.ipynb)
@@ -18,10 +16,19 @@ Open these files in Jupyter. Saved cell outputs and execution metadata have been
 - [06_questions](notebooks/06_questions.ipynb)
 - [07_llm](notebooks/07_llm.ipynb)
 
-This source selection excludes the original data, credentials and model weights. Some experiments require additional local inputs.
+The notebooks describe the study without sharing patient records, scans or trained models. The team also checked how much the models relied on the cohort each patient came from. This was a research project with no clinical deployment.
 
 ## Running the notebooks
 
 Start with the inventory and check how image identifiers join to patient records. Run both exploratory notebooks before fitting either classifier. The tabular and fusion stages import local `utils` modules from the team workspace. They require those modules and authorised data. Keep images from a patient in one split and compare models on the same eligible patients. Check performance by cohort before interpreting a gain from fusion. The final notebook can write a file marking a model run as skipped. Exclude skipped runs from comparisons.
 
-Use a separate environment for this project. Install the main packages with `python -m pip install jupyterlab -r requirements.txt`. Run `python check_example.py` to check `safe_ratio` on small inputs without loading a model or reading the study data. Open the notebooks with `jupyter lab`. Check any installation cells against your hardware before running them.
+The example checks `safe_ratio` without opening a patient file. Set the paths to the clinical tables and image folders before running the inventory.
+
+```sh
+# In a separate Python environment
+python -m pip install jupyterlab -r requirements.txt
+python check_example.py
+jupyter lab
+```
+
+Outputs and execution counts have been cleared. Review the installation cells before using the notebooks with local patient data.
