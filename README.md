@@ -19,3 +19,9 @@ Open these files in Jupyter. Saved cell outputs and execution metadata have been
 - [07_llm](notebooks/07_llm.ipynb)
 
 This source selection excludes the original data, credentials and model weights. Some experiments require additional local inputs.
+
+## Running the notebooks
+
+Start with the inventory and check how image identifiers join to patient records. Run both exploratory notebooks before fitting either classifier. The tabular and fusion stages import local `utils` modules from the team workspace. They require those modules and authorised data. Keep images from a patient in one split and compare models on the same eligible patients. Check performance by cohort before interpreting a gain from fusion. The final notebook can write a file marking a model run as skipped. Exclude skipped runs from comparisons.
+
+Use a separate environment for this project. Install the main packages with `python -m pip install jupyterlab -r requirements.txt`. Run `python check_example.py` to check `safe_ratio` on small inputs without loading a model or reading the study data. Open the notebooks with `jupyter lab`. Check any installation cells against your hardware before running them.
